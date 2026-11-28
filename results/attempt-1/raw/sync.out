@@ -1,0 +1,23 @@
+== 07:04:06 sync start at seq 0
+Traceback (most recent call last):
+  File "/root/migration/sync/sync.py", line 99, in <module>
+    main()
+  File "/root/migration/sync/sync.py", line 84, in main
+    write_status(st)
+  File "/root/migration/sync/sync.py", line 32, in write_status
+    STATUS.write_text(json.dumps(st))
+                      ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Decimal is not JSON serializable
+== 07:45:27 sync start at seq 0
+== 07:48:11 sync stopped at seq 530887, 530,866 changes applied

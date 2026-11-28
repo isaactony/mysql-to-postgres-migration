@@ -1,0 +1,10 @@
+== 07:54:39 sync start
+Traceback (most recent call last):
+  File "/root/migration/sync/sync.py", line 146, in <module>
+    main()
+  File "/root/migration/sync/sync.py", line 112, in main
+    apply(mc, pgc, found + new)
+                   ~~~~~~^~~~~
+TypeError: can only concatenate list (not "tuple") to list
+== 08:12:24 sync start
+== 08:18:28 sync stopped: watermark 297003, 297,003 changes applied, 26 late commits picked up, 0 gaps given up (rolled back or flushed)

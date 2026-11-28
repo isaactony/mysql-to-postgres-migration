@@ -1,0 +1,13 @@
+$ pgloader rehearsal.load      # after fixing the auth plugin
+ERROR mysql: 76 fell through ECASE expression.
+       Wanted one of (2 3 4 5 6 8 9 10 11 14 15 17 20 21 23 27 28 30 31 32 33
+                      35 41 42 45 46 47 48 49 50 51 52 54 55 56 60 61 62 63 64
+                      65 69 72 77 78 79 82 83 87 90 92 93 94 95 96 97 98 101
+                      ...
+
+$ mysql -e "SELECT id, collation_name FROM information_schema.collations WHERE id = 76"
++----+--------------------+
+| id | collation_name     |
++----+--------------------+
+| 76 | utf8mb3_tolower_ci |
++----+--------------------+

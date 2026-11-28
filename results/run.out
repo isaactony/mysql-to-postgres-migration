@@ -1,0 +1,36 @@
+psql:sql/postgres/01-schema.sql:4: NOTICE:  extension "citext" already exists, skipping
+== 07:51:13 PostgreSQL schema created
+MySQL source rows: users 1000000, products 50000, orders 3125772, order_items 6201505
+== 07:51:15 App running on MySQL
+== 07:52:45 Change capture on (MySQL triggers)
+== 07:53:15 Bulk copy starts
+== 07:53:15 bulk copy start: 7 ranges, 4 workers
+== 07:53:16   copied products ids 1-50000: 50,000 rows in 1.2 s (41,737 rows/s)
+== 07:53:47   copied users ids 1-1000000: 1,000,000 rows in 31.8 s (31,430 rows/s)
+== 07:53:51   copied order_items ids 1-2072510: 2,072,510 rows in 34.8 s (59,540 rows/s)
+== 07:54:05   copied orders ids 1566895-3133788: 1,564,319 rows in 50.0 s (31,257 rows/s)
+== 07:54:07   copied orders ids 1-1566894: 1,566,894 rows in 51.5 s (30,425 rows/s)
+== 07:54:19   copied order_items ids 2072511-4145020: 2,072,510 rows in 32.3 s (64,073 rows/s)
+== 07:54:22   copied order_items ids 4145021-6217530: 2,067,396 rows in 30.6 s (67,649 rows/s)
+== 07:54:22 bulk copy done: 10,393,629 rows in 66.7 s (155,761 rows/s)
+== 07:54:22 Bulk copy done
+== 07:54:39 Indexes built in 16 s
+== 07:54:39 Sync starts
+== 08:12:43 Sync caught up
+== 08:13:43 Verification starts
+== 08:13:43 verify start
+== 08:14:19 verify users: 1,000,000 rows in 20 chunks, 17 differed at first look (in flight), 0 still different
+== 08:14:21 verify products: 50,000 rows in 1 chunks, 0 differed at first look (in flight), 0 still different
+== 08:16:17 verify orders: 3,192,223 rows in 64 chunks, 112 differed at first look (in flight), 0 still different
+== 08:18:05 verify order_items: 6,342,521 rows in 127 chunks, 0 differed at first look (in flight), 0 still different
+== 08:18:05 verify done in 262 s
+== 08:18:05 Verification done
+== 08:18:25 Cutover starts
+== 08:18:25 cutover: prepare (open PostgreSQL connections)
+== 08:18:28 cutover: writes paused
+== 08:18:28 cutover: switched to PostgreSQL, writes paused for 87 ms (in-flight 21 ms, drain 31 ms, sequences+trigger+FKs 34 ms)
+== 08:18:32 cutover: validated fk_orders_user in 2.7 s (online)
+== 08:18:36 cutover: validated fk_items_order in 3.9 s (online)
+== 08:18:36 cutover: validated fk_items_product in 0.9 s (online)
+== 08:18:36 App running on PostgreSQL
+== 08:21:39 Done

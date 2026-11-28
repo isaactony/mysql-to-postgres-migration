@@ -1,0 +1,13 @@
+mysql> SELECT id, email FROM users WHERE email = 'jose.andersson100007@example.com';
++--------+-----------------------------------+
+| id     | email                             |
++--------+-----------------------------------+
+| 100007 | josé.andersson100007@example.com  |
++--------+-----------------------------------+
+
+postgres=> SELECT id, email FROM users WHERE email = 'jose.andersson100007@example.com';
+   id | email 
+  ----+-------
+  (0 rows)
+  
+

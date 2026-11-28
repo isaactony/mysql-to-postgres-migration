@@ -1,0 +1,11 @@
+-- The pgloader command file that was tried first (schema-only rehearsal).
+-- With Ubuntu 24.04 / PGDG pgloader 3.6.10 and MySQL 8.0.46 it failed twice:
+--   1. QMYND:MYSQL-UNSUPPORTED-AUTHENTICATION  -> fixed with default_authentication_plugin = mysql_native_password
+--   2. "76 fell through ECASE expression"       -> collation 76 (utf8mb3_tolower_ci), used by MySQL 8.0.30+
+--                                                  information_schema; not fixable by configuration
+-- See results/terminal-output/01-* and 02-*.
+LOAD DATABASE
+  FROM mysql://migrator:CHANGE-ME@127.0.0.1:3306/legacy_shop
+  INTO postgresql://shop_app:CHANGE-ME@127.0.0.1:5432/rehearsal
+WITH schema only, create tables, preserve index names
+ALTER SCHEMA 'legacy_shop' RENAME TO 'public';

@@ -1,0 +1,44 @@
+psql:sql/postgres/01-schema.sql:4: NOTICE:  extension "citext" already exists, skipping
+== 07:00:42 PostgreSQL schema created
+MySQL source rows: users 1000000, products 50000, orders 3000608, order_items 5951226
+== 07:00:44 App running on MySQL
+== 07:02:14 Change capture on (MySQL triggers)
+== 07:02:44 Bulk copy starts
+== 07:02:44 bulk copy start: 7 ranges, 4 workers
+== 07:02:45   copied products ids 1-50000: 50,000 rows in 1.2 s (42,787 rows/s)
+== 07:03:16   copied users ids 1-1000000: 1,000,000 rows in 32.3 s (30,918 rows/s)
+== 07:03:19   copied order_items ids 1-1987353: 1,987,353 rows in 33.8 s (58,824 rows/s)
+== 07:03:34   copied orders ids 1503005-3006008: 1,502,977 rows in 50.0 s (30,047 rows/s)
+== 07:03:36   copied orders ids 1-1503004: 1,503,004 rows in 51.7 s (29,074 rows/s)
+== 07:03:49   copied order_items ids 1987354-3974706: 1,987,353 rows in 32.6 s (61,001 rows/s)
+== 07:03:49   copied order_items ids 3974707-5962059: 1,987,293 rows in 30.1 s (66,008 rows/s)
+== 07:03:49 bulk copy done: 10,017,980 rows in 65.2 s (153,566 rows/s)
+== 07:03:49 Bulk copy done
+== 07:04:06 Indexes built in 16 s
+== 07:04:06 Sync starts
+== 07:46:10 Sync caught up
+== 07:47:10 Verification starts
+== 07:47:10 verify start
+== 07:47:46 verify users: 1,000,000 rows in 20 chunks, 15 differed at first look (in flight), 0 still different
+== 07:47:47 verify products: 50,000 rows in 1 chunks, 0 differed at first look (in flight), 0 still different
+Traceback (most recent call last):
+  File "/root/migration/sync/verify.py", line 78, in <module>
+    main()
+  File "/root/migration/sync/verify.py", line 52, in main
+    for lo in range(0, top, CHUNK):
+              ^^^^^^^^^^^^^^^^^^^^
+TypeError: 'decimal.Decimal' object cannot be interpreted as an integer
+== 07:47:48 Verification done
+== 07:48:08 Cutover starts
+== 07:48:08 cutover: prepare (open PostgreSQL connections)
+== 07:48:11 cutover: writes paused
+== 07:48:11 cutover: switched to PostgreSQL, writes paused for 62 ms (in-flight 26 ms, drain 4 ms, sequences+trigger+FKs 31 ms)
+== 07:48:14 cutover: validated fk_orders_user in 2.4 s (online)
+Traceback (most recent call last):
+  File "/root/migration/sync/cutover.py", line 86, in <module>
+    main()
+  File "/root/migration/sync/cutover.py", line 78, in main
+    c.execute(f"ALTER TABLE {table} VALIDATE CONSTRAINT {fk}")
+psycopg2.errors.ForeignKeyViolation: insert or update on table "order_items" violates foreign key constraint "fk_items_order"
+DETAIL:  Key (order_id)=(3123631) is not present in table "orders".
+

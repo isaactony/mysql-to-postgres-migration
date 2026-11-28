@@ -1,0 +1,20 @@
+mysql> SET SESSION information_schema_stats_expiry = 0; SELECT table_name, ROUND((data_length + index_length) / 1024 / 1024) AS size_mb FROM information_schema.tables WHERE table_schema = 'legacy_shop' AND table_name NOT LIKE '\_%' ORDER BY 2 DESC;
++-------------+---------+
+| TABLE_NAME  | size_mb |
++-------------+---------+
+| order_items |     687 |
+| orders      |     285 |
+| users       |     162 |
+| products    |       7 |
++-------------+---------+
+
+postgres=> SELECT relname AS table_name, pg_size_pretty(pg_total_relation_size(oid)) AS size FROM pg_class WHERE relname IN ('users','products','orders','order_items') ORDER BY pg_total_relation_size(oid) DESC;
+   table_name  |  size   
+  -------------+---------
+   order_items | 740 MB
+   orders      | 425 MB
+   users       | 170 MB
+   products    | 8480 kB
+  (4 rows)
+  
+

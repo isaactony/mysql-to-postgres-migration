@@ -1,0 +1,11 @@
+# Secrets: never commit real credentials
+.env
+*.load
+.pgpass
+
+# Python
+__pycache__/
+.venv/
+
+# OS
+.DS_Store

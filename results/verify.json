@@ -1,0 +1,101 @@
+{
+ "users": {
+  "rows_compared": 1000000,
+  "chunks": 20,
+  "differed_at_first_look": 17,
+  "still_different": 0,
+  "examples_at_first_look": {
+   "73522": {
+    "mysql": "73522|john.garcia73522@example.com|John Garcia|t|JP|2025-05-30 04:00:11|2025-05-10 09:18:37",
+    "postgres": "73522|john.garcia73522@example.com|John Garcia|t|JP|2026-11-28 08:13:46|2025-05-10 09:18:37"
+   },
+   "98715": {
+    "mysql": "98715|grace.kowalski98715@example.com|Grace Kowalski|t|BR|2019-11-02 18:00:24|2022-03-11 03:36:10",
+    "postgres": "98715|grace.kowalski98715@example.com|Grace Kowalski|t|BR|2026-11-28 08:13:45|2022-03-11 03:36:10"
+   },
+   "110675": {
+    "mysql": "110675|Priya.M\u00fcller110675@Example.com|Priya M\u00fcller|t|IN|NULL|2023-11-05 16:43:46",
+    "postgres": "110675|Priya.M\u00fcller110675@Example.com|Priya M\u00fcller|t|IN|2026-11-28 08:13:47|2023-11-05 16:43:46"
+   },
+   "127204": {
+    "mysql": "127204|chlo\u00e9.chen127204@example.com|Chlo\u00e9 Chen|t|JP|2019-03-26 15:54:51|2019-08-14 17:51:50",
+    "postgres": "127204|chlo\u00e9.chen127204@example.com|Chlo\u00e9 Chen|t|JP|2026-11-28 08:13:47|2019-08-14 17:51:50"
+   },
+   "190357": {
+    "mysql": "190357|Jos\u00e9.Haddad190357@EXAMPLE.org|Jos\u00e9 Haddad|t|FR|NULL|2020-10-30 11:32:39",
+    "postgres": "190357|Jos\u00e9.Haddad190357@EXAMPLE.org|Jos\u00e9 Haddad|t|FR|2026-11-28 08:13:48|2020-10-30 11:32:39"
+   },
+   "293872": {
+    "mysql": "293872|John.Dubois293872@Example.com|John Dubois|t|NG|2022-09-21 00:04:17|2024-10-07 08:16:18",
+    "postgres": "293872|John.Dubois293872@Example.com|John Dubois|t|NG|2026-11-28 08:13:52|2024-10-07 08:16:18"
+   },
+   "250414": {
+    "mysql": "250414|siobh\u00e1n.silva250414@example.com|Siobh\u00e1n Silva|t|FR|2019-09-25 19:06:57|2020-11-07 00:26:46",
+    "postgres": "250414|siobh\u00e1n.silva250414@example.com|Siobh\u00e1n Silva|t|FR|2026-11-28 08:13:52|2020-11-07 00:26:46"
+   },
+   "369272": {
+    "mysql": "369272|Maria.Kariuki369272@example.com|Maria Kariuki|t|NG|2022-03-21 05:39:54|2021-12-29 23:15:26",
+    "postgres": "369272|Maria.Kariuki369272@example.com|Maria Kariuki|t|NG|2026-11-28 08:13:55|2021-12-29 23:15:26"
+   },
+   "412462": {
+    "mysql": "412462|Siobh\u00e1n.Ivanova412462@mail.test|Siobh\u00e1n Ivanova|t|DE|2019-06-23 12:51:30|2022-08-04 03:26:18",
+    "postgres": "412462|Siobh\u00e1n.Ivanova412462@mail.test|Siobh\u00e1n Ivanova|t|DE|2026-11-28 08:13:58|2022-08-04 03:26:18"
+   },
+   "454408": {
+    "mysql": "454408|ahmed.ivanova454408@example.com|Ahmed Ivanova|f|IN|2026-11-28 08:11:28|2020-01-23 09:52:51",
+    "postgres": "454408|ahmed.ivanova454408@example.com|Ahmed Ivanova|f|IN|2026-11-28 08:13:59|2020-01-23 09:52:51"
+   },
+   "572900": {
+    "mysql": "572900|Ahmed.L\u00f3pez572900@EXAMPLE.org|Ahmed L\u00f3pez|f|DE|2020-04-20 16:40:34|2021-02-22 15:36:40",
+    "postgres": "572900|Ahmed.L\u00f3pez572900@EXAMPLE.org|Ahmed L\u00f3pez|f|DE|2026-11-28 08:14:02|2021-02-22 15:36:40"
+   },
+   "638628": {
+    "mysql": "638628|chlo\u00e9.l\u00f3pez638628@example.com|Chlo\u00e9 L\u00f3pez|t|GB|2026-11-28 07:52:56|2025-08-23 02:51:35",
+    "postgres": "638628|chlo\u00e9.l\u00f3pez638628@example.com|Chlo\u00e9 L\u00f3pez|t|GB|2026-11-28 08:14:04|2025-08-23 02:51:35"
+   },
+   "714438": {
+    "mysql": "714438|zo\u00eb.rossi714438@example.com|Zo\u00eb Rossi|t|JP|2022-01-29 08:33:38|2020-03-19 16:17:16",
+    "postgres": "714438|zo\u00eb.rossi714438@example.com|Zo\u00eb Rossi|t|JP|2026-11-28 08:14:08|2020-03-19 16:17:16"
+   },
+   "782806": {
+    "mysql": "782806|Ahmed.Kariuki782806@Example.com|Ahmed Kariuki|t|DE|2021-03-21 01:28:08|2022-11-23 15:47:15",
+    "postgres": "782806|Ahmed.Kariuki782806@Example.com|Ahmed Kariuki|t|DE|2026-11-28 08:14:10|2022-11-23 15:47:15"
+   },
+   "944519": {
+    "mysql": "944519|john.silva944519@example.com|John Silva|t|FR|NULL|2019-12-08 15:53:07",
+    "postgres": "944519|john.silva944519@example.com|John Silva|t|FR|2026-11-28 08:14:15|2019-12-08 15:53:07"
+   }
+  }
+ },
+ "products": {
+  "rows_compared": 50000,
+  "chunks": 1,
+  "differed_at_first_look": 0,
+  "still_different": 0,
+  "examples_at_first_look": {}
+ },
+ "orders": {
+  "rows_compared": 3192223,
+  "chunks": 64,
+  "differed_at_first_look": 112,
+  "still_different": 0,
+  "examples_at_first_look": {
+   "3195904": {
+    "mysql": null,
+    "postgres": "3195904|729549|pending|53.42|f|2026-11-28 08:16:14|2026-11-28 07:16:14"
+   },
+   "3195905": {
+    "mysql": null,
+    "postgres": "3195905|888744|pending|2689.00|f|2026-11-28 08:16:14|2026-11-28 07:16:14"
+   }
+  }
+ },
+ "order_items": {
+  "rows_compared": 6342521,
+  "chunks": 127,
+  "differed_at_first_look": 0,
+  "still_different": 0,
+  "examples_at_first_look": {}
+ },
+ "seconds": 261.50184631347656
+}

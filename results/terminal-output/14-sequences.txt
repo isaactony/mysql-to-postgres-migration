@@ -1,0 +1,19 @@
+  postgres=> -- three rows copied in with their original ids; the sequence was never touched
+  CREATE TABLE
+  INSERT 0 3
+  postgres=> INSERT INTO t (v) VALUES ('first new row after the switch');
+  ERROR:  duplicate key value violates unique constraint "t_pkey"
+  DETAIL:  Key (id)=(1) already exists.
+  postgres=> SELECT setval(pg_get_serial_sequence('t', 'id'), (SELECT max(id) FROM t));
+   setval 
+  --------
+        3
+  (1 row)
+  
+  postgres=> INSERT INTO t (v) VALUES ('first new row after the switch') RETURNING id;
+   id 
+  ----
+    4
+  (1 row)
+  
+  INSERT 0 1

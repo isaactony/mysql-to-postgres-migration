@@ -1,0 +1,14 @@
+$ pgloader rehearsal.load
+ERROR mysql: Failed to connect to mysql at "127.0.0.1" (port 3306) as user "migrator": Condition QMYND:MYSQL-UNSUPPORTED-AUTHENTICATION was signalled.
+
+$ mysql -e "SELECT user, plugin FROM mysql.user WHERE user = 'migrator'; SELECT @@default_authentication_plugin"
++----------+-----------------------+
+| user     | plugin                |
++----------+-----------------------+
+| migrator | mysql_native_password |
++----------+-----------------------+
++---------------------------------+
+| @@default_authentication_plugin |
++---------------------------------+
+| caching_sha2_password           |
++---------------------------------+

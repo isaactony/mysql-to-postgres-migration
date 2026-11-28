@@ -1,0 +1,31 @@
+mysql> SELECT 5 / 2 AS division, 'a' || 'b' AS pipes, IFNULL(NULL, 'x') AS ifnull_works;
++----------+-------+--------------+
+| division | pipes | ifnull_works |
++----------+-------+--------------+
+|   2.5000 |     0 | x            |
++----------+-------+--------------+
+
+postgres=> SELECT 5 / 2 AS division, 'a' || 'b' AS pipes;
+   division | pipes 
+  ----------+-------
+          2 | ab
+  (1 row)
+  
+
+postgres=> SELECT IFNULL(NULL, 'x');
+  ERROR:  function ifnull(unknown, unknown) does not exist
+  LINE 1: SELECT IFNULL(NULL, 'x');
+                 ^
+  HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+postgres=> SELECT `email` FROM users LIMIT 1;
+  ERROR:  syntax error at or near "FROM"
+  LINE 1: SELECT `email` FROM users LIMIT 1;
+                         ^
+
+postgres=> SELECT id FROM orders ORDER BY id LIMIT 10, 5;
+  ERROR:  LIMIT #,# syntax is not supported
+  LINE 1: SELECT id FROM orders ORDER BY id LIMIT 10, 5;
+                                            ^
+  HINT:  Use separate LIMIT and OFFSET clauses.
+

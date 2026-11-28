@@ -1,0 +1,17 @@
+mysql> SELECT COUNT(*) FROM users WHERE last_login_at = '0000-00-00 00:00:00';
+ERROR 1525 (HY000) at line 1: Incorrect DATETIME value: '0000-00-00 00:00:00'
+
+mysql> SELECT SUM(last_login_at IS NULL) AS nulls, SUM(CAST(last_login_at AS CHAR) = '0000-00-00 00:00:00') AS zero_dates FROM users;
++-------+------------+
+| nulls | zero_dates |
++-------+------------+
+| 94775 |      18965 |
++-------+------------+
+
+postgres=> SELECT COUNT(*) FILTER (WHERE last_login_at IS NULL) AS nulls FROM users;
+   nulls  
+  --------
+   113464
+  (1 row)
+  
+

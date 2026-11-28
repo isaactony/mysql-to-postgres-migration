@@ -1,0 +1,7 @@
+$ python3 sync/verify.py      # while the app keeps writing
+08:13:43 verify start
+08:14:19 verify users: 1,000,000 rows in 20 chunks, 17 differed at first look (in flight), 0 still different
+08:14:21 verify products: 50,000 rows in 1 chunks, 0 differed at first look (in flight), 0 still different
+08:16:17 verify orders: 3,192,223 rows in 64 chunks, 112 differed at first look (in flight), 0 still different
+08:18:05 verify order_items: 6,342,521 rows in 127 chunks, 0 differed at first look (in flight), 0 still different
+08:18:05 verify done in 262 s

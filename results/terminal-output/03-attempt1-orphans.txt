@@ -1,0 +1,16 @@
+$ psql -d legacy_shop -c "ALTER TABLE order_items VALIDATE CONSTRAINT fk_items_order"
+ERROR:  insert or update on table "order_items" violates foreign key constraint "fk_items_order"
+DETAIL:  Key (order_id)=(3123631) is not present in table "orders".
+
+$ psql -d legacy_shop -c "SELECT count(*) AS orphaned_items, count(DISTINCT i.order_id) AS missing_orders FROM order_items i LEFT JOIN orders o ON o.id = i.order_id WHERE o.id IS NULL"
+ orphaned_items | missing_orders 
+----------------+----------------
+             17 |             10
+(1 row)
+
+$ mysql -e "SELECT id, status, created_at FROM orders WHERE id = 3123631"
++---------+---------+---------------------+
+| id      | status  | created_at          |
++---------+---------+---------------------+
+| 3123631 | pending | 2026-11-28 07:46:26 |
++---------+---------+---------------------+

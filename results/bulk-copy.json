@@ -1,0 +1,9 @@
+{
+ "rows": {
+  "products": 50000,
+  "users": 1000000,
+  "order_items": 6212416,
+  "orders": 3131213
+ },
+ "seconds": 66.72796988487244
+}

@@ -1,0 +1,17 @@
+postgres=> SELECT id, status, updated_at FROM orders WHERE id = 3209732;
+     id    | status |          updated_at           
+  ---------+--------+-------------------------------
+   3209732 | paid   | 2026-11-28 08:21:36.402353+01
+  (1 row)
+  
+
+postgres=> UPDATE orders SET status = 'shipped' WHERE id = 3209732;
+  UPDATE 1
+
+postgres=> SELECT id, status, updated_at FROM orders WHERE id = 3209732;   -- the trigger moved updated_at
+     id    | status  |          updated_at          
+  ---------+---------+------------------------------
+   3209732 | shipped | 2026-11-28 08:23:07.46648+01
+  (1 row)
+  
+

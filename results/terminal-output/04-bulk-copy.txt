@@ -1,0 +1,10 @@
+$ python3 sync/bulk_copy.py 4
+07:53:15 bulk copy start: 7 ranges, 4 workers
+07:53:16   copied products ids 1-50000: 50,000 rows in 1.2 s (41,737 rows/s)
+07:53:47   copied users ids 1-1000000: 1,000,000 rows in 31.8 s (31,430 rows/s)
+07:53:51   copied order_items ids 1-2072510: 2,072,510 rows in 34.8 s (59,540 rows/s)
+07:54:05   copied orders ids 1566895-3133788: 1,564,319 rows in 50.0 s (31,257 rows/s)
+07:54:07   copied orders ids 1-1566894: 1,566,894 rows in 51.5 s (30,425 rows/s)
+07:54:19   copied order_items ids 2072511-4145020: 2,072,510 rows in 32.3 s (64,073 rows/s)
+07:54:22   copied order_items ids 4145021-6217530: 2,067,396 rows in 30.6 s (67,649 rows/s)
+07:54:22 bulk copy done: 10,393,629 rows in 66.7 s (155,761 rows/s)

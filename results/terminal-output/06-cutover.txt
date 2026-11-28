@@ -1,0 +1,8 @@
+$ python3 sync/cutover.py
+08:18:25 cutover: prepare (open PostgreSQL connections)
+08:18:28 cutover: writes paused
+08:18:28 cutover: switched to PostgreSQL, writes paused for 87 ms (in-flight 21 ms, drain 31 ms, sequences+trigger+FKs 34 ms)
+08:18:28 sync stopped: watermark 297003, 297,003 changes applied, 26 late commits picked up, 0 gaps given up (rolled back or flushed)
+08:18:32 cutover: validated fk_orders_user in 2.7 s (online)
+08:18:36 cutover: validated fk_items_order in 3.9 s (online)
+08:18:36 cutover: validated fk_items_product in 0.9 s (online)

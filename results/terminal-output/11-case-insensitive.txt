@@ -1,0 +1,20 @@
+mysql> SELECT id, email FROM users WHERE email = 'ahmed.andersson100875@example.org';
++--------+-----------------------------------+
+| id     | email                             |
++--------+-----------------------------------+
+| 100875 | Ahmed.Andersson100875@EXAMPLE.org |
++--------+-----------------------------------+
+
+postgres=> SELECT id, email FROM users WHERE email::text = 'ahmed.andersson100875@example.org';   -- plain text: case-sensitive
+   id | email 
+  ----+-------
+  (0 rows)
+  
+
+postgres=> SELECT id, email FROM users WHERE email = 'ahmed.andersson100875@example.org';         -- citext: case-insensitive
+     id   |               email               
+  --------+-----------------------------------
+   100875 | Ahmed.Andersson100875@EXAMPLE.org
+  (1 row)
+  
+

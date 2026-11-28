@@ -1,0 +1,10 @@
+{
+ "wait_for_inflight_writes_s": 0.021263599395751953,
+ "drain_change_log_s": 0.03121209144592285,
+ "last_seq": 297003,
+ "sequences_trigger_fks_s": 0.03416132926940918,
+ "write_pause_total_s": 0.08679461479187012,
+ "validate_fks_s": 7.507080316543579,
+ "t_pause": 1795850308.3431933,
+ "t_resume": 1795850308.429988
+}
